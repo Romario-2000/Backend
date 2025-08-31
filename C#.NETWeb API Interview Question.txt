@@ -1,0 +1,755 @@
+C#/.NET/Web API Interview Question
+
+What are advantages of OOPs?
+Reuse of code through inheritance.
+Flexibility through polymorphism.
+Principle of data hiding/ encapsulation helps the programmer to build secure programs
+OOPS system can be easily upgraded from small to large systems.
+-------------------------------------------------------------------
+What is encapsulation?
+Encapsulation means wrapping of data and methods into single unit.
+-------------------------------------------------------------------
+What is difference between Abstraction and encapsulation?
+Abstraction means showing only required things and hiding background details
+
+public abstract class EmployeeSalary {
+  public int CalculateSalary() {
+    return 10 * 3000;
+  }
+}
+public class Employee: EmployeeSalary {}
+
+Employee emp = new Employee();
+int sal = emp.CalculateSalary();
+console.WriteLine(sal);
+
+without knowing calculatesalary logic it is being called.
+-------------------------------------------------------------------
+What are limitations of OOPS?
+Not suitable for small applications.
+-------------------------------------------------------------------
+What are different types of inheritance?
+Single Inheritance 
+class BaseClass {
+  public void Animal() {
+    console.WriteLine("Animal");
+  }
+}
+class ChildClass: BaseClass {
+  public void Dog() {
+    console.WriteLine("Dog");
+  }
+}
+
+Multiple Inheritance - In c# you can achieve multiple inheritance with help of interface
+
+class BaseClass1 {
+  public void Animal() {
+    console.WriteLine("Animal");
+  }
+}
+  class Interface1 {
+    public void Fly();
+  }
+  class ChildClass: BaseClass1, Interface1 {
+    public void Eagle() {
+      Console.WriteLine("Eagle");
+    }
+  }
+
+Multilevel Inheritance 
+class BaseClass {
+  public void Animal() {
+    console.WriteLine("Animal");
+  }
+}
+class ChildClass: BaseClass {
+  public void Dog() {
+    Console.WriteLine("Dog");
+  }
+}
+class SecondChildClass: ChildClass {
+  public void Labrador() {
+    Console.WriteLine("Labrador");
+  }
+}
+
+Hierarchical Inheritance 
+class BaseClass {
+  public void Animal() {
+    console.WriteLine("Animal");
+  }
+}
+class ChildClass: BaseClass {
+  public void Dog() {
+    Console.WriteLine("Dog");
+  }
+}
+class SecondChildClass: BaseClass {
+  public void Cat() {
+    Console.WriteLine("Cat");
+  }
+}
+-------------------------------------------------------------------
+How to prevent a class from being inherited?
+By using SEALED keyword in class
+public sealed class ABC{}
+
+By using static keyword in base class
+
+Difference between sealed and static is you can create the object of sealed class but you cannot create object of static class
+-------------------------------------------------------------------
+What is Polymorphism and what are its type?
+Ability of variable, object or function to take multiple forms.
+Compile time polymorphism - method overloading
+Run time polymorphism - method overriding
+-------------------------------------------------------------------
+What is method overloading? In how many ways a method can be overloaded?
+Method overloading is compile time polymorphism in which we can create multiple methods with same name in same class and all methods work in different ways
+It is called compile time polymorphism because .NET compiler knows that these are two different methods
+
+Method overloading can be done in 3 ways
+Number of parameters are different
+Type of parameters are different
+Order of parameters are different
+
+public class Methodoverloading() {
+  public int add(int a, int b) {
+    return a + b;
+  }
+  public int add(int a, int b, int c) {
+    return a + b + c;
+  }
+  public float add(float a, float b, int c) {
+    return a + b + c;
+  }
+  public float add(float a, int c, float b) {
+    return a + b + c;
+  }
+}
+--------------------------------------------------------------------
+Difference between overloading and overriding
+Method overriding is creating a method in derived class with same name and signature as a method in base class
+
+overriding uses virtual keyword for base class method and override keyword for derived class method
+
+Method overloading does not need inheritance. It is possible in same class
+
+Method overriding needs inheritance. It is not possible in same class
+-------------------------------------------------------------------
+What is method Hiding?
+In method hiding you can completely hide the implementation of methods of a base class from derived class using new keyword.
+public class BaseClass {
+  public void Greetings() {
+    Console.WriteLine("Baseclass hello");
+  }
+}
+public class DerivedClass: BaseClass {
+  public new void Greetings() {
+    Console.WriteLine("Derivedclass hello");
+  }
+}
+static void main(string[] args) {
+  BaseClass obj = new DerivedClass();
+  obj.Greetings();
+}
+O/P: Baseclass hello
+------------------------------------------------------------------
+Difference between Abstract class and interface?
+Abstract class contains both declarations and definition of methods.
+public abstract class Car 
+{
+  private string Model;
+  public abstract void Engine();
+  public void Dashboard() 
+  {
+    Console.WriteLine("Dashboard");
+  }
+}
+
+Interface contains only declaration of method 
+interface Car {
+  void Engine();
+  void Dashboard();
+}
+
+Abstract class can contain methods, fields, constants, constructor, static members.
+Interface can contain undefined methods only
+
+Abstract class does not support multiple inheritance
+Interface supports multiple inheritance
+
+Abstract class can have constructor whereas interface do not have constructors
+-------------------------------------------------------------------
+When to use interface and when to use abstract class?
+
+Abstract class is good when you are sure some methods are concrete/ defined and must be implemented in same way in all derived class
+
+public abstract class USTaxSystem {
+  //just declared because it is different for individual and for a company
+  //will be defined in derived class
+  public abstract int CalculateTax();
+  //always will be in USD therefore it is concrete
+  public string TaxCurrency() {
+    return USD;
+  }
+}
+
+An interface is good choice when you know a method has to be there, but it can be implemented differently by independent derived classes
+
+interface IWorldTaxSystem {
+  //just declared because it is different for individual and for a company
+  //will be defined in derived class
+  public abstract int CalculateTax();
+  //currency will be as per country
+  //therefore it is declared only
+  public string TaxCurrency() 
+}
+-------------------------------------------------------------------
+Do interface can have a constructor?
+No. Interface can only be derived from. 
+-------------------------------------------------------------------
+Can you create instance of abstract class or interface?
+No. Abstract class and interface can only used for inheritance not for object creation.
+Abstract class and interface purpose is to act as base class via inheritance. Their object creation is not possible.
+------------------------------------------------------------------
+Difference between out and ref parameters?
+By using ref and out keywords we can pass parameters by reference
+
+When to use out and ref parameters?
+When you want to return more that one value from a method then you can use out and ref parameters.
+
+you will use ref when you want to modify a value and out parameter when you want to get a new value from called method.
+
+public static void Main(string[] args) {
+  int a; //no need to initialize out parameter before passing it
+  int b = 5; //must initialize ref parameter else error
+  OutRefExample p = new OutRefExample();
+  p.Update(out a, ref b);
+}
+
+public class OutRefExample {
+  public void Update(out int a, ref int b) {
+    a = 10; //out parameter must be initialized before returning
+    b = 20; //initialize not necessary you can comment this line still fine
+  }
+}
+------------------------------------------------------------------
+What is purpose of params keyword?
+params is used as a parameter which can take the variable number of arguments.
+It is useful when programmer don't have any prior knowledge about the number of parameters to be used
+
+class Interview {
+  static void Main(string[] args) {
+    int y = Add(12, 14, 15, 11, 89);
+    Console.WriteLine(y);
+  }
+
+  public static int Add(params int[] ListNumbers) {
+    int total = 0;
+    foreach(int i in ListNumbers) {
+      total += i;
+    }
+    return total;
+  }
+}
+-------------------------------------------------------------------
+What are Access specifiers? What is default access modifier in a class?
+Keywords to specify the accessibility of a class, method, property, field.
+
+The keywords are public, private, protected, internal, ProtectedInternal
+
+Private is default access modifier of a class
+-------------------------------------------------------------------
+How to implement exception handling?
+try block is a block of code inside which any error can occur.
+
+catch - when any error occur in try block then it is passed to catch block to handle it.
+
+finally - this block is used to execute a given set of statements whether an exception is thrown or not thrown
+
+throw - inside the catch block you can use throw keyword to pass the stack trace to one level up
+
+throw ex- will change the stack trace
+
+try {
+    
+} 
+catch (Exception e1) {
+  throw ex;
+} 
+catch (Exception e2) {
+  throw;
+} 
+finally{
+    
+}
+-------------------------------------------------------------------
+Can we use multiple catch blocks?
+No. We can write multiple catch block but only one out of them will execute
+-------------------------------------------------------------------
+Can we have only try block without catch block?
+Yes. We can have only try block without catch block but we have to have finally block then.
+-------------------------------------------------------------------
+What is difference between throw and throw ex?
+It is best practice to use throw as it preserve the whole stack trace.
+throw ex will change the stack trace
+-----------------------------------------------------------------
+Difference between Stack and Heap?
+Stack and heap are memory types in an application. Stack memory stores data type like int, double, Boolean (primitive datatypes). While heap stores datatype like string and objects (Non primitive).
+-------------------------------------------------------------------
+Difference between array and arrayList?
+Array is strongly type. This means that an array can store only specific type of items.
+ArrayList can store any type of items.
+
+Array can contain fixed number of items.
+ArrayList can store any number of items.
+-------------------------------------------------------------------
+Difference between arrayList and Hashtable?
+
+In arrayList we can only add value to the list.
+public static void Main(string[] args) {
+  ArrayList arrList = new ArrayList();
+  arrList.Add("mario");
+  arrList.Add(13);
+}
+
+In Hashtable we can add values with keys
+public static void Main(string[] args) {
+  Hashtable hashtbl = new Hashtable();
+  hashtbl.Add("Number",1);
+  hashtbl.Add("Car","Swift");
+}
+-------------------------------------------------------------------
+What is Generic collection?
+List<int> genericItem = new List<int>();
+genericItem.Add(1);
+It is strongly type and also in terms of size it is flexible.
+It has better performance compared to ArrayList
+------------------------------------------------------------------
+What is this keyword in C#? When to use it?
+It is used to refer to the current instance of the class.
+It avoids name confusion between class fields and constructor parameters
+
+class Student {
+  public int id;
+  public String name;
+
+  public Student(int id, String name) {
+    this.id = id;
+    this.name = name
+  }
+
+  public void showInfo() {
+    Console.WriteLine(id + " " + name);
+  }
+}
+-----------------------------------------------------------------
+What is the purpose of using keyword in C#?
+Using Directive - using System.IO;
+using statement - ensures that DISPOSE() is called even if an exception occurs.
+------------------------------------------------------------------
+What is difference between is and as operators?
+IS operator is used to check the type of an object
+P o1 = new P();
+P1 o2 = new P1();
+Console.WriteLine(o1 is P)  //output: true
+
+AS operator is used to perform conversion between compatible reference type.
+object [] o = new object[1];
+o[0] = "Hello";
+string str1 = o[0] as string;
+Console.WriteLine(str1); //output: Hello
+-------------------------------------------------------------------
+What is difference between read Only and constant variables
+using readonly fields we can assign values in declaration as well as in the constructor part.
+
+class Example {
+  public readonly int myvar1;
+  public readonly int myvar2 = 200;
+  public Example(int b) {
+    myvar1 = b;
+    Console.WriteLine(myvar1);
+    Console.WriteLine(myvar2);
+  }
+  static public void Main() {
+    Example obj1 = new Example(100);
+  }
+}
+
+using const fields we can assign values in declaration part only
+
+class Example {
+  public const int myvar = 10;
+  static public void Main() {
+    Console.WriteLine(myvar)
+  }
+}
+
+The value of readonly field can be changed but the value of const field cannot be changed
+
+Readonly is runtime constant and constant is compile time constant
+-------------------------------------------------------------------
+What is boxing and unboxing?
+Boxing is process of converting from value type to reference type
+public static void Main(string[] args) {
+  int num = 23;
+  Object Obj = num; //boxing
+  int i = (int) Obj; //unboxing
+}
+
+Unboxing is process of converting from reference type to value type.
+It is explicit conversion process.
+
+What is consequence of boxing and unboxing?
+Performance might be deprecated as values move from stack to hep and vice versa
+
+explain casting, implicit casting, explicit casting?
+casting is process of converting one datatype to another datatype.
+Implicit casting is when you move from lower to higher datatype.
+Explicit casting is when you move from higher to lower datatype.
+
+int i=10;
+double d = i; //implicit casting
+int y =(int)d //explicit casting
+
+consequence of explicit casting is possibility of data loss.
+------------------------------------------------------------------
+What is difference between String and StringBuilder? When to use what?
+
+String is immutable in C#. That mean you could not modify it after it is created.
+Every time you will assign some value to it. It will create anew string.
+
+public class Hello {
+  public static void Main(string[] args) {
+    String str1 = "hello";
+    String str2 = "world";
+    str1 = str1 + str1;
+    Console.WriteLine(str1);
+  }
+}
+
+StringBuilder is mutable in C#.
+This means that if an operation is performed on the string. It will not creat a new instace every time.
+
+public static void Main(string[] args) {
+  StringBuilder str1 = new StringBuilder("Hello");
+  String str2 = "world";
+  str1.Append(str2);
+  Console.WriteLine(str1);
+}
+
+StringBuilder is better option from performance point of view because it will not require new memory every time.
+-------------------------------------------------------------------
+What are nullable types?
+Variable types does not hold null values so to hold null values we have to use nullable types.
+
+public class Interview {
+  public static void Main(string[] args) {
+    // this will give compile time error
+    int j = null;
+
+    //Valid declaration
+    Nullable < int > j = null;
+
+    //Valid declaration
+    int ? j = null;
+  }
+-------------------------------------------------------------------
+What are important components of .NET framework? What are their roles?
+
+CLR - Common Language Runtime (CLR) manages the execution of programs written in any language that uses the .NET framework for example C#, VB.Net, F#. CLR does various operations like memory management, security checks etc.
+It invokes JIT to compile to IL code.
+Clean any unused objects by using GC.
+
+CTS - Common Type System. It has set of rules which state how a datatype should be declared, defined and used in the program. For example int, string, double all types are managed by CTS.
+
+CLS - Common Language Specification and it is subset of CTS. It defines a set of rules and restriction that every language must follow which runs under .NET framework. For example you write a program in different .NET language C#, VB .NET, F# but their logic and output is same, then the complied output assembly will be same for all of them.
+
+FCL or BCL - framework class library is collection of classes namespaces, interfaces and value types that are used for .NET applications. for example string class and its methods like replace, substring is provided by .NET framework and it resides in base or framework class library.
+-------------------------------------------------------------------
+Difference between .NET framework vs .NET Core vs .NET 5.0
+.net framework 4.X only for windows
+.net core works cross platform
+.net 5.0 is a unified platform which unifies all .NET runtime like .NET framework, .NET core
+
+Performance of .NET core is better than .NET framework
+.NET core has broken down big DLL into small pieces
+
+CLI support - in case of .NET core we can run commands from command line. So that it can be integrated with any IDE.
+
+Microservice support 
+.NET framework -No
+.NET core -Yes
+------------------------------------------------------------------
+What is benefit of compiling to IL code?
+The developer machine might be windows 10 64 bit. But the runtime environment might be windows 8 or windows 10 or Linux. So the normal C# code is converted into IL code then JIT compiler converts it to optimized code as per the runtime machine.
+-----------------------------------------------------------------
+Explain importance of Garbage Collector?
+It is a background process which cleans unused managed resources.
+
+Can Garbage collector claim unmanaged objects?
+No
+Unmanaged object means code which is not managed by .NET core eg: C++ 
+-----------------------------------------------------------------
+What is assembly? What are different types of assembly in .NET?
+
+Assembly is unit of deployment like EXE or DLL.
+When you create a code and build the solution then the .NET framework convert it into assembly which you can see inside the bin folder
+
+Three type of assembly
+Private assembly -  A private assemble is normally used by a single application only. It is not accessible outside.
+
+Shared assembly -  Shared assemblies are usually libraries of code which multiple applications will use. A shared assembly is normally stored in the global assembly cache.
+
+Satellite Assembly - It is defined as an assembly with resources only, no executable code.
+-------------------------------------------------------------------
+What is GAC?
+
+Global Assembly cache. GAC is the place where shared assemblies get stored in a system.
+-------------------------------------------------------------------
+What is Garbage Collection?
+Garbage collector manages the allocation and release of memory.
+
+Can we force Garbage Collector to run?
+Yes. By this method GC.COLLECT() but this is not recommended, instead use Dispose method.
+-------------------------------------------------------------------
+Explain Generics in C#
+Generics allow us to make classes and methods type independent or type safe
+
+Generic class
+public class calculator<T> {
+  public static bool AreEqual(T value1, T value2) {
+    return value1.Equals(value2);
+  }
+}
+
+static void main(string[] args) {
+  bool equal - calculator<int>.AreEqual(4, 4);
+  bool strEqual - calculator<string>.AreEqual("interview", "happy");
+}
+-------------------------------------------------------------------
+What is difference between process and thread?
+A process is an execution of specific program/ application
+
+A thread is smallest unit of process that can be performed in an OS.
+------------------------------------------------------------------
+Explain Multithreading?
+
+It is a process in which threads work simultaneously.
+It is a way to achieve multitasking. It saves time because multiple tasks are being executed at a time.
+To create multithread application in C# we need to use system.Threading namespace
+
+What is difference between threads and TPL (Task Parallel Library)?
+using System.Threading.Task
+Task does parallel processing. It makes use of processors properly.
+-------------------------------------------------------------------
+What is need of delegates?
+Delegate is pointer to a function and very useful as callbacks to communicate between threads
+
+What are events?
+Events are encapsulation over delegates.
+------------------------------------------------------------------
+What is reflection?
+Reflection is ability of code to access the metadata of the assembly during runtime.
+
+Suppose you have to check version of assembly at runtime then you have to use reflection
+
+using System;
+using System.Reflection;
+using System.Diagnostics;
+
+public class HelloWorld {
+  public static void Main(string[] args) {
+    Assembly assembly = Assembly.GetExecutingAssembly();
+    FileVersionInfo fvi = FileVersionInfo.GetVersionInfo(assembly.Location);
+    string version = fvi.FileVersion;
+    Console.WriteLine(version);
+  }
+}
+
+-------------------------------------------------------------------
+What is Serialization?
+It is a process of converting object to its binary format (bytes)
+
+Once it is converted to bytes it can be easily stored and written to a disk or any such storage devices.
+
+It is mostly used in Web API to convert class objects into JSON string.
+
+-------------------------------------------------------------------
+What is difference between IEnumerable and IQueryable in C#? Why to us IQueryable for SQL queries?
+IQueryable in inherited from IEnumerable interface only so anything you can do with a IEnumerable you can also do with an IQueryable.
+IEnumerable is used with in-memory collection (Array, ArrayList)
+IQueryable is better in getting result from database
+
+IEnumerable brings all result from database and then filter it at code side which is a network load and performance issue.
+IQueryable filter the result at database and then get only the filtered results therefore less network load and performance issue.
+
+IQueryable is under STSTEM.LINQ namespace
+IEnumerable is under System.Collections namespace
+
+-------------------------------------------------------------------
+What are Extension Methods in C#
+Extension method allows you to add new methods in existing class without modifying the source code of the original class.
+It must be static because this will be directly called from the class name not by the object creation.
+
+Use them when you want to add a method in a class which code you don't have
+-------------------------------------------------------------------
+ASP .NET MVC
+
+What is MVC? Explain MVC Lifecycle.
+MVC is a framework for building web application using an MVC design.
+
+Model represent the data.
+View displays the data.
+Controller act as an interface between Model and view components to process all the business logic and then render the final output to view
+----------------------------------------------------------------
+
+What are advantages of MVC over web forms?
+
+In Web forms one aspx file will have one aspx.cs file, which means UI(aspx) is tightly coupled with logic (.aspx.cs)
+In MVC one view can interact with multiple controllers and once controller can interact with multiple view therefore no tight coupling.
+
+Separation of concerns 
+Multiple view support
+-------------------------------------------------------------------
+What are different return types of controller action method?
+
+ViewResult - This return type is used to return a webpage from an action method
+
+PartialViewResult - This return type is used to send a part of 
+view that will be rendered in another view.
+
+RedirectResult - This return type is used to redirect to any other controller and action method depending on the URL.
+
+RedirectToRouteResult - This return type is used when we want to redirect to any other action method.
+
+ContentResult - This return type is used to return HTTP content type like text/plain as the result of the action
+
+JsonResult - This return type is used when we want to return a JSON message
+
+EmptyResult - This return type is used to return nothing in the result
+
+-------------------------------------------------------------------
+What are filters and their types in MVC?
+
+ASP.NET MVC filter is a custom class where you can write custom logic to execute before or after an action method executes.
+
+public class AuthorizeController: Controller {
+    [Authorize(Roles = "Admin")]
+    public ActionResult DoAdminStuff() {
+      return View();
+    }
+}
+
+Authorization filter
+Action filter
+Result filter
+Exception filter
+------------------------------------------------------------------
+What are types of authentication in ASP.NET MVC?
+Form based authentication
+It is based on cookies the authentication and permission settings are stored in cookies.
+
+Passport Authentication
+It is centralized authentication service provided by Microsoft
+
+Windows Authentication
+We use windows authentication when we are creating a web application for limited number of users who already have windows account.
+
+This type of authentication is quite useful in an intranet environment
+-------------------------------------------------------------------
+Difference between ViewData, ViewBag and TempData?
+Viewdata and viewbag are used to pass data from controller to view
+
+Tempdata is used to pass data from controller to controller.
+
+Viewdata requires typecasting for complex data types.
+Viewbag does not require typecasting for complex data types.
+
+-------------------------------------------------------------------
+How can we pass data from controller to view in MVC?
+By using viewdata and viewbag
+
+-------------------------------------------------------------------
+What is partial view?
+Partial view is special view which renders a portion of view content.
+
+It is just like a user control of a web form application.
+Partial can be reusable in multiple views. It helps us to reduce code duplication.
+------------------------------------------------------------------
+What are areas in MVC?
+Areas are just a way to divide or isolate the modules of large application in multiple or separated MVC
+
+-------------------------------------------------------------------
+How validation works in MVC?
+Validation can be done using data annotation.
+
+-------------------------------------------------------------------
+Explain concept of MVC scaffolding?
+Scaffolding is code generation framework for ASP.NET Web applications. Using scaffolding can reduce the amount of time to develop standard data operations in your project.
+
+-------------------------------------------------------------------
+WEB API
+What are HTTP verbs or HTTP methods?
+GET,POST,PUT,DELETE
+
+Difference between Web API and MVC controller?
+Web api controller derives from SYSTEM.WEB.HTTP.APICONTROLLER class.
+MVC controller derives from SYSTEM.WEB.MVC.CONTROLLER class.
+
+Web API controller does not give view support
+ASP.NET MVC gives view support
+
+How to test Web API? What are the tools?
+FIDDLER,POSTMAN,SWAGGER
+
+What are main return types supported in Web API?
+Void - It will return empty content
+HttpResponseMessage - It will convert the response to an HTTP message
+IHttpActionResult - internally calls ExecuteAsync to create an HttpResponseMessage
+Other types - You can create you own custom return type
+
+What is content negotiation in Web API?  
+Whenever we consume an API we receive data in either JSON or XML or plain text or your own custom format.
+
+What are response code in Web API?
+1xx - Informational - Communicate transfer protocol level information
+2xx - Success - Client request was accepted successfully
+3xx - redirection -This means request is not complete. Client must take some additional action in order to complete their request.
+4xx - client error - It means some error in API code
+5xx - server error - It means the error is not due to web api code but due to some environment settings
+
+What is basic authentication in Web API?
+In basic authentication the user passes their credentials username and password on post request
+
+At the WebAPI end credentials are verified.
+If the credentials are valid then a session will initiate to accept the subsequent request without validation the user again.
+
+What is API key authentication in web API?
+In API Key Authentication the API owner will share as API key with the users and this key will authenticate the user of API.
+
+What is Token based authentication?
+1.Client application first sends a request to authentication server with a valid credentials.
+
+2.The authentication server/Web API sends an access token to the client as a response. This token contains enough data to identify a particular user and it has an expiry time
+
+3.The client application then uses the token to access the restricted resources in the next requests until the token is valid.
+
+4.If the Access token is expired, then the client application can request for a new access token by using refresh token
+
+
+What is OAuth?
+OAuth is a standard for creating token based authentication and authorization
+
+What is JWT Authentication?
+It is a token based authentication.
+Client sends JWT on the authorization header
+
+
+Where JWT token reside in the request?
+In request header
+Key - Authorization
+Value - Token
+
+-------------------------------------------------------------------
