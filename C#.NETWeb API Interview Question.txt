@@ -259,7 +259,7 @@ Keywords to specify the accessibility of a class, method, property, field.
 
 The keywords are public, private, protected, internal, ProtectedInternal
 
-Private is default access modifier of a class
+Internal is default access modifier of a class
 -------------------------------------------------------------------
 How to implement exception handling?
 try block is a block of code inside which any error can occur.
@@ -753,3 +753,4 @@ Key - Authorization
 Value - Token
 
 -------------------------------------------------------------------
+
